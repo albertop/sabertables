@@ -21,6 +21,15 @@ def _restaurar_rango():
     el primero que cambie el techo se lo cambia a todos los que vengan detras.
     """
     previo = (seasons.MIN_SEASON, seasons.MIN_PER_PITCH_SEASON, seasons.MAX_SEASON)
+    # Cada test arranca con los valores por defecto del codigo, no con los del
+    # .env: seasons.py carga el .env al importarse, y con MAX_SEASON=2026 ahi
+    # los rangos esperados de estos tests dejarian de cuadrar sin que el codigo
+    # hubiera cambiado.
+    (seasons.MIN_SEASON, seasons.MIN_PER_PITCH_SEASON, seasons.MAX_SEASON) = (
+        seasons.DEFECTO_MIN_SEASON,
+        seasons.DEFECTO_MIN_PER_PITCH_SEASON,
+        seasons.DEFECTO_MAX_SEASON,
+    )
     yield
     (seasons.MIN_SEASON, seasons.MIN_PER_PITCH_SEASON, seasons.MAX_SEASON) = previo
 

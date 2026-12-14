@@ -149,6 +149,13 @@ WITH COUNTS AS (
       -- El efecto era una temporada de 288 filas publicada en re288_frequencies
       -- sin contrapartida en re288_values ni re288_transitions.
       where t2.SEASON BETWEEN {SEASON_PP_MIN} AND {SEASON_MAX}
+        -- Sin COUNT_SEQ no hay conteo final que contar. Pasa cuando Retrosheet
+        -- trae una secuencia formada solo por marcadores (p. ej. "." en
+        -- OAK199309050, evento 66): 09_CreateR24_Counts.R la conserva con
+        -- PITCHES = 0 a proposito, pero aqui daba una fila con count NULL y
+        -- sort_order_count 99 que tumbaba el validador (1993 con 289 filas).
+        and t1.COUNT_SEQ IS NOT NULL
+        and LEN(t1.COUNT_SEQ) >= 2
 )
 
 SELECT

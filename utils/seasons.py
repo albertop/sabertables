@@ -37,18 +37,36 @@ parecen ausencia de juego y son ausencia de dato.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import pandas as pd
 
+# El .env se carga AQUI, antes de leer las variables. Antes solo lo cargaba
+# utils/db.py, pero run_all.py importa este modulo antes que db, asi que
+# os.getenv no veia el .env y MAX_SEASON caia al valor por defecto del codigo.
+# Con MAX_SEASON=2026 en el .env el pipeline imprimia "1910-2025" y lo habria
+# procesado todo con el techo viejo. load_dotenv no pisa variables que ya
+# existan en el entorno, asi que cargarlo dos veces (aqui y en db) es inocuo.
+try:  # python-dotenv es opcional: sin el se usan las variables del entorno.
+    from dotenv import load_dotenv
+
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+except ImportError:  # pragma: no cover
+    pass
+
+# Valores por defecto del codigo, con nombre para que los tests puedan fijarlos
+# sin depender de lo que diga el .env de la maquina.
 # 1910: primera temporada con eventos jugada a jugada en Retrosheet.
-MIN_SEASON = int(os.getenv("MIN_SEASON", "1910"))
-
+DEFECTO_MIN_SEASON = 1910
 # 1989: primera temporada con detalle de lanzamiento (conteo y zona).
-MIN_PER_PITCH_SEASON = int(os.getenv("MIN_PER_PITCH_SEASON", "1989"))
-
+DEFECTO_MIN_PER_PITCH_SEASON = 1989
 # 2025: ultima temporada CERRADA. No subir hasta que la fuente publique el anio
-# completo, o volveran a colarse temporadas a medias.
-MAX_SEASON = int(os.getenv("MAX_SEASON", "2025"))
+# completo, o volveran a colarse temporadas a medias. Lo que manda es el .env.
+DEFECTO_MAX_SEASON = 2025
+
+MIN_SEASON = int(os.getenv("MIN_SEASON", str(DEFECTO_MIN_SEASON)))
+MIN_PER_PITCH_SEASON = int(os.getenv("MIN_PER_PITCH_SEASON", str(DEFECTO_MIN_PER_PITCH_SEASON)))
+MAX_SEASON = int(os.getenv("MAX_SEASON", str(DEFECTO_MAX_SEASON)))
 
 
 class RangoDeTemporadasInvalido(ValueError):
