@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-08-13T04:11:08.418481+00:00",
+  "generated_utc": "2026-12-14T02:46:16.246298+00:00",
   "producer": "create_break_even_points.py",
   "inputs": {
-    "re24_values.parquet": "5b9d92ccfc370f9817e16bfc2478070bb3387258c5c1812cd815f3a2fe536336",
-    "re288_values.parquet": "ea90ea03e2c66ae1c8713173c8fe19e1ee877aa2ae911258da06133791c7e94f"
+    "re24_values.parquet": "8be13813ae7759051b42bf80c31df36a351f224e810c6504d534110f15be5a5d",
+    "re288_values.parquet": "985111c0d3e04fa086874fafe09f44fa7bd7d1ff7311f7d3cef7cb61ea7ca9c6"
   },
   "outputs": [
     "breakeven_points.parquet",

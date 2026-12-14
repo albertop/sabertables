@@ -179,11 +179,16 @@ def test_la_ventana_efectiva_nunca_supera_la_pedida(por_equipo):
 
 
 def test_los_estadios_compartidos_estan_todos(por_equipo):
-    """71 parques-temporada con dos equipos. Es la razon de ser de este parquet:
-    en el de siempre solo cabia uno de los dos."""
+    """70 parques-temporada con dos equipos. Es la razon de ser de este parquet:
+    en el de siempre solo cabia uno de los dos.
+
+    Eran 71 hasta la carga de 2026: Retrosheet corrigio 1911 y los Cardinals
+    pasaron de STL07 (Sportsman's Park, de los Browns) a STL05 (Robison Field),
+    asi que STL07 en 1911 dejo de ser compartido y STL05 aparecio como parque
+    propio (de ahi tambien 1911 con 15 filas por ventana en la instantanea)."""
     de_un_ano = por_equipo[por_equipo["SEASONS"] == 1]
     compartidos = de_un_ano.groupby(["PARK_ID", "SEASON"])["HOME_TEAM_ID"].nunique()
 
-    assert int((compartidos > 1).sum()) == 71, (
-        f"se esperaban 71 parques-temporada compartidos, hay {int((compartidos > 1).sum())}"
+    assert int((compartidos > 1).sum()) == 70, (
+        f"se esperaban 70 parques-temporada compartidos, hay {int((compartidos > 1).sum())}"
     )
